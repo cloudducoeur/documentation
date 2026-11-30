@@ -17,6 +17,8 @@ Chaque zone de disponibilité correspond à un ensemble isolé de ressources mat
 
 ### Les zones disponibles
 
+{{< france-map >}}
+
 | Nom de l'AZ | Région | Produits | Etat |
 |---|---|---|---|
 | par1 | Paris (PAR) | Compute, Kubernetes, DNS, Storage| En production |

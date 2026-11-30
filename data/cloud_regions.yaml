@@ -1,0 +1,31 @@
+# Régions du Cloud du Cœur (utilisées par le shortcode france-map)
+- code: CHA
+  name: Chartres
+  lat: 48.447
+  lon: 1.489
+  side: left
+  color: "#7ac3ed"
+  azs:
+    - { name: cha1, status: prod, products: "Compute, Kubernetes, DNS, Storage, GPU" }
+    - { name: cha2, status: build, products: "Compute, Kubernetes, DNS, Storage, GPU" }
+    - { name: cha3, status: standby, products: "N/A" }
+- code: PAR
+  name: Paris
+  lat: 48.857
+  lon: 2.352
+  side: right
+  color: "#e5117e"
+  azs:
+    - { name: par1, status: prod, products: "Compute, Kubernetes, DNS, Storage" }
+    - { name: par2, status: build, products: "Compute, Kubernetes, DNS, Storage" }
+    - { name: par3, status: standby, products: "N/A" }
+- code: MAR
+  name: Marseille
+  lat: 43.296
+  lon: 5.37
+  side: left
+  color: "#f7b500"
+  azs:
+    - { name: mar1, status: build, products: "Compute, Kubernetes, DNS, Storage" }
+    - { name: mar2, status: standby, products: "N/A" }
+    - { name: mar3, status: standby, products: "N/A" }

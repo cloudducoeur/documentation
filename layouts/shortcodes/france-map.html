@@ -1,0 +1,121 @@
+{{- $regions := site.Data.cloud_regions -}}
+{{- $id := printf "frmap-%d" now.UnixNano -}}
+<div class="france-map" id="{{ $id }}">
+  <div class="fm-stage">
+    <svg viewBox="-20 -20 650 640" role="img" aria-label="Carte de la France avec les régions cloud de Chartres, Paris et Marseille">
+      <defs>
+        <filter id="{{ $id }}-shadow" x="-10%" y="-10%" width="120%" height="120%">
+          <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#263238" flood-opacity="0.18"/>
+        </filter>
+      </defs>
+      <g class="fm-land" filter="url(#{{ $id }}-shadow)">
+        <path d="M305.1 9.0C302.0 8.4 286.9 13.0 283.6 15.0C280.3 17.0 273.7 24.3 272.4 28.8C271.2 33.3 273.2 55.3 271.2 60.0C269.1 64.7 257.7 72.0 251.7 76.2C245.7 80.4 214.7 98.9 211.1 102.0C207.6 105.1 218.4 105.8 216.5 106.8C214.7 107.8 198.0 112.0 192.5 112.2C187.0 112.4 165.3 111.4 161.5 109.2C157.7 107.0 157.9 92.0 154.4 90.0C150.9 88.0 128.7 87.0 126.3 88.8C123.9 90.6 129.0 102.7 130.4 108.0C131.9 113.3 139.3 137.6 140.8 142.2C142.2 146.8 146.6 152.5 144.9 153.6C143.2 154.7 126.8 153.3 123.4 153.0C120.0 152.7 113.8 150.0 111.0 150.6C108.1 151.2 98.2 159.5 95.2 159.0C92.2 158.5 83.8 146.8 80.7 145.2C77.6 143.6 68.1 142.5 64.2 142.8C60.2 143.1 45.7 147.2 41.4 148.2C37.1 149.2 23.9 151.0 20.7 153.0C17.5 155.0 10.5 164.3 9.5 168.0C8.6 171.7 9.5 186.0 11.2 189.6C12.8 193.2 20.5 202.1 26.1 204.0C31.7 205.9 62.3 206.9 67.5 208.8C72.7 210.7 74.0 221.9 77.8 223.2C81.6 224.5 103.0 220.9 105.6 222.0C108.1 223.1 102.5 231.6 103.5 234.6C104.5 237.6 112.9 247.3 115.9 252.0C118.9 256.7 129.0 276.9 133.3 282.0C137.7 287.1 156.3 297.7 159.4 303.0C162.5 308.3 164.6 330.3 164.4 334.8C164.2 339.3 158.2 342.2 157.3 348.0C156.4 353.8 155.7 384.6 155.2 393.0C154.8 401.4 154.2 425.1 153.2 432.0C152.1 438.9 146.9 458.2 144.9 462.0C142.9 465.8 132.5 467.4 133.3 469.8C134.1 472.2 148.7 483.5 153.2 486.0C157.7 488.5 172.6 493.2 178.0 495.0C183.4 496.8 201.2 503.1 207.0 504.0C212.8 504.9 230.0 501.9 236.0 504.0C242.0 506.1 261.6 522.3 267.0 525.0C272.4 527.7 282.7 530.9 289.8 531.0C296.9 531.1 334.0 528.3 338.2 526.2C342.5 524.1 332.3 514.0 332.4 510.0C332.6 506.0 336.7 490.2 339.5 486.0C342.3 481.8 356.0 470.4 360.2 468.0C364.3 465.6 377.2 462.0 380.9 462.0C384.6 462.0 393.7 467.4 397.4 468.0C401.2 468.6 415.0 467.4 418.1 468.0C421.3 468.6 425.9 472.2 429.3 474.0C432.8 475.8 446.8 486.6 452.5 486.0C458.2 485.4 482.0 470.7 486.4 468.0C490.9 465.3 494.6 460.8 496.8 459.0C499.0 457.2 505.9 451.4 508.0 450.0C510.0 448.6 518.6 448.2 517.5 445.2C516.4 442.2 499.3 425.5 496.8 420.0C494.3 414.5 492.5 395.4 492.7 390.0C492.9 384.6 499.3 370.8 498.9 366.0C498.5 361.2 488.5 346.8 488.5 342.0C488.5 337.2 498.9 321.0 498.9 318.0C498.9 315.0 492.5 313.8 488.5 312.0C484.6 310.2 461.2 302.7 459.5 300.0C457.9 297.3 472.0 287.1 472.0 285.0C472.0 282.9 457.3 282.3 459.5 279.0C461.8 275.7 491.0 257.7 494.7 252.0C498.5 246.3 494.3 225.5 496.8 222.0C499.3 218.5 517.1 220.2 519.6 217.2C522.1 214.2 520.6 198.1 521.6 192.0C522.7 185.9 527.4 161.8 529.9 156.0C532.4 150.2 547.7 137.1 546.5 133.8C545.2 130.5 523.7 124.4 517.5 123.0C511.3 121.6 489.1 121.8 484.4 120.0C479.6 118.2 473.6 106.8 469.9 105.0C466.2 103.2 451.1 102.9 447.1 102.0C443.2 101.1 434.5 99.0 430.6 96.0C426.6 93.0 410.3 75.3 407.8 72.0C405.3 68.7 408.4 64.6 405.7 63.0C403.0 61.4 385.8 57.3 380.9 55.8C375.9 54.3 360.6 51.1 356.0 48.0C351.5 44.9 339.5 27.9 335.3 25.2C331.2 22.5 317.7 22.6 314.6 21.0C311.6 19.4 308.2 9.6 305.1 9.0Z"/>
+        <path d="M594.1 492.0C595.3 492.9 599.5 511.2 600.3 516.0C601.1 520.8 602.8 534.6 602.4 540.0C602.0 545.4 597.6 565.2 596.2 570.0C594.7 574.8 590.6 587.4 587.9 588.0C585.2 588.6 571.7 579.3 569.2 576.0C566.8 572.7 563.5 559.2 563.0 555.0C562.6 550.8 564.5 537.9 565.1 534.0C565.7 530.1 567.0 518.7 569.2 516.0C571.5 513.3 585.4 509.4 587.9 507.0C590.4 504.6 592.8 491.1 594.1 492.0Z"/>
+      </g>
+      <g class="fm-links">
+        {{- range $regions }}{{ if ne .code "PAR" }}
+        <path class="fm-link" data-code="{{ .code }}" d="M{{ mul (add .lon 5) 41.4 | printf "%.1f" }} {{ mul (sub 51.2 .lat) 60 | printf "%.1f" }} L{{ mul (add 2.352 5) 41.4 | printf "%.1f" }} {{ mul (sub 51.2 48.857) 60 | printf "%.1f" }}" style="display:none"/>
+        {{ end }}{{ end -}}
+      </g>
+      {{- range $regions }}
+      {{- $x := mul (add .lon 5) 41.4 -}}
+      {{- $y := mul (sub 51.2 .lat) 60 -}}
+      {{- $tx := cond (eq .side "left") -22 22 -}}
+      {{- $anchor := cond (eq .side "left") "end" "start" -}}
+      <g class="fm-pin" data-code="{{ .code }}" tabindex="0" role="button" aria-label="Région {{ .name }}" style="--c: {{ .color }}; transform: translate({{ $x }}px, {{ $y }}px)">
+        <circle class="fm-pulse" r="12"/>
+        <circle class="fm-pulse fm-pulse2" r="12"/>
+        <circle class="fm-halo" r="16"/>
+        <circle class="fm-dot" r="9"/>
+        <text class="fm-code" x="{{ $tx }}" y="-3" text-anchor="{{ $anchor }}">{{ .code }}</text>
+        <text class="fm-name" x="{{ $tx }}" y="14" text-anchor="{{ $anchor }}">{{ .name }}</text>
+      </g>
+      {{- end }}
+    </svg>
+  </div>
+
+  <div class="fm-panel">
+    <div class="fm-tabs" role="tablist">
+      {{- range $regions }}
+      <button type="button" role="tab" class="fm-tab" data-code="{{ .code }}" style="--c: {{ .color }}"><span class="fm-swatch"></span>{{ .name }}</button>
+      {{- end }}
+    </div>
+    <div class="fm-card" aria-live="polite"></div>
+  </div>
+  <script type="application/json" class="fm-data">{{ $regions | jsonify | safeJS }}</script>
+</div>
+
+<style>
+.france-map{--fm-ink:#263238;--fm-land:#fff;--fm-stroke:#263238;--fm-card:#fff;--fm-line:rgba(38,50,56,.12);--fm-muted:rgba(38,50,56,.65);
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem;align-items:center;margin:2rem 0;padding:1.5rem;border:1px solid var(--fm-line);border-radius:16px;
+  background:radial-gradient(circle at 30% 20%,rgba(122,195,237,.18),transparent 60%),#f7f9fa}
+.dark .france-map{--fm-ink:#f3f4f6;--fm-land:#2a2a2a;--fm-stroke:#e5e7eb;--fm-card:#1a1a1a;--fm-line:rgba(255,255,255,.14);--fm-muted:rgba(243,244,246,.7);
+  background:radial-gradient(circle at 30% 20%,rgba(122,195,237,.12),transparent 60%),#111}
+.france-map svg{width:100%;height:auto;display:block;overflow:visible}
+.france-map .fm-land path{fill:var(--fm-land);stroke:var(--fm-stroke);stroke-width:1.5;stroke-linejoin:round;opacity:.95}
+.france-map .fm-link{stroke:var(--fm-ink);stroke-width:1.5;stroke-dasharray:4 4;opacity:.5}
+.france-map .fm-pin{cursor:pointer;outline:none;transition:opacity .2s}
+.france-map .fm-dot{fill:var(--c);stroke:#fff;stroke-width:3;transition:r .2s}
+.france-map .fm-halo{fill:none;stroke:var(--c);stroke-width:2;opacity:0;transition:opacity .2s}
+.france-map .fm-pulse{fill:var(--c);opacity:0;transform-box:fill-box;transform-origin:center;animation:fmPulse 2.4s ease-out infinite}
+.france-map .fm-pulse2{animation-delay:1.2s}
+@keyframes fmPulse{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+.france-map .fm-code{font:800 17px 'Bricolage Grotesque',sans-serif;fill:var(--fm-ink);paint-order:stroke;stroke:var(--fm-land);stroke-width:4px}
+.france-map .fm-name{font:500 13px 'Bricolage Grotesque',sans-serif;fill:var(--fm-muted);paint-order:stroke;stroke:var(--fm-land);stroke-width:4px}
+.france-map .fm-pin:hover .fm-dot,.france-map .fm-pin:focus-visible .fm-dot,.france-map .fm-pin.active .fm-dot{r:11}
+.france-map .fm-pin:hover .fm-halo,.france-map .fm-pin:focus-visible .fm-halo,.france-map .fm-pin.active .fm-halo{opacity:1}
+.france-map.has-active .fm-pin:not(.active){opacity:.55}
+.france-map .fm-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.france-map .fm-tab{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .9rem;border:1px solid var(--fm-line);border-radius:999px;background:var(--fm-card);color:var(--fm-ink);font:600 .9rem 'Bricolage Grotesque',sans-serif;cursor:pointer;transition:all .2s}
+.france-map .fm-swatch{width:.7rem;height:.7rem;border-radius:50%;background:var(--c)}
+.france-map .fm-tab:hover,.france-map .fm-tab.active{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.france-map .fm-card{background:var(--fm-card);border:1px solid var(--fm-line);border-top:4px solid var(--c,#e5117e);border-radius:12px;padding:1.1rem 1.25rem;color:var(--fm-ink);min-height:11rem;transition:border-color .25s}
+.france-map .fm-card h4{margin:0 0 .15rem;font-size:1.3rem}
+.france-map .fm-card .fm-sub{margin:0 0 .8rem;color:var(--fm-muted);font-size:.9rem}
+.france-map .fm-az{display:grid;grid-template-columns:auto 1fr auto;gap:.25rem .75rem;align-items:center;padding:.5rem 0;border-top:1px solid var(--fm-line);font-size:.88rem}
+.france-map .fm-az b{font-family:ui-monospace,monospace;font-size:.9rem}
+.france-map .fm-az small{grid-column:2/4;color:var(--fm-muted)}
+.france-map .fm-badge{padding:.1rem .55rem;border-radius:999px;font-size:.75rem;font-weight:600;white-space:nowrap}
+.france-map .fm-badge.prod{background:rgba(34,160,90,.15);color:#17803f}
+.france-map .fm-badge.build{background:rgba(247,181,0,.2);color:#8a6500}
+.france-map .fm-badge.standby{background:rgba(38,50,56,.1);color:var(--fm-muted)}
+.dark .france-map .fm-badge.prod{color:#5fd592}.dark .france-map .fm-badge.build{color:#f7b500}
+.france-map .fm-hint{margin:0;color:var(--fm-muted);font-size:.95rem}
+@media (max-width:760px){.france-map{grid-template-columns:1fr;padding:1rem}.france-map .fm-stage{max-width:420px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.france-map .fm-pulse{animation:none}}
+</style>
+
+<script>
+(function(){
+  var root=document.getElementById({{ $id }});
+  if(!root)return;
+  var data=JSON.parse(root.querySelector('.fm-data').textContent);
+  var card=root.querySelector('.fm-card');
+  var labels={prod:'En production',build:'En construction 🚧',standby:'Standby'};
+  var by={};data.forEach(function(r){by[r.code]=r;});
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+  function show(code){
+    var r=by[code];if(!r)return;
+    root.classList.add('has-active');
+    root.querySelectorAll('.fm-pin,.fm-tab').forEach(function(e){e.classList.toggle('active',e.dataset.code===code);});
+    root.querySelectorAll('.fm-link').forEach(function(l){l.style.display=l.dataset.code===code?'':'none';});
+    card.style.setProperty('--c',r.color);
+    card.innerHTML='<h4>Région '+esc(r.name)+' ('+esc(r.code)+')</h4><p class="fm-sub">'+r.azs.length+' zones de disponibilité</p>'+
+      r.azs.map(function(a){return '<div class="fm-az"><b>'+esc(a.name)+'</b><span></span><span class="fm-badge '+a.status+'">'+labels[a.status]+'</span><small>'+esc(a.products)+'</small></div>';}).join('');
+  }
+  function reset(){
+    root.classList.remove('has-active');
+    root.querySelectorAll('.active').forEach(function(e){e.classList.remove('active');});
+    root.querySelectorAll('.fm-link').forEach(function(l){l.style.display='none';});
+    card.style.removeProperty('--c');
+    card.innerHTML='<p class="fm-hint">Survolez ou sélectionnez une région pour découvrir ses zones de disponibilité.</p>';
+  }
+  root.querySelectorAll('.fm-pin,.fm-tab').forEach(function(e){
+    e.addEventListener('click',function(){show(e.dataset.code);});
+    e.addEventListener('mouseenter',function(){show(e.dataset.code);});
+    e.addEventListener('focus',function(){show(e.dataset.code);});
+    e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();show(e.dataset.code);}});
+  });
+  reset();show('PAR');
+})();
+</script>
