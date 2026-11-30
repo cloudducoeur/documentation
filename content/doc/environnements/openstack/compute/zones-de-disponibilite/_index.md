@@ -17,17 +17,17 @@ Chaque zone de disponibilité correspond à un ensemble isolé de ressources mat
 
 ### Les zones disponibles
 
-| Nom de l'AZ | Région | Etat |
+| Nom de l'AZ | Région | Produits | Etat |
 |---|---|---|
-| par1 | Paris (PAR) | En production |
-| par2 | Paris (PAR)  | En construction 🚧 |
-| par3 | Paris (PAR)  | Standby |
-| cha1 | Chartres (CHA) | En production |
-| cha2 | Chartres (CHA) | En construction 🚧 |
-| cha3 | Chartres (CHA) | Standby |
-| mar1 | Marseille (MAR) | En construction 🚧 |
-| mar2 | Marseille (MAR) | Standby |
-| mar3 | Marseille (MAR) | Standby |
+| par1 | Paris (PAR) | Compute, Kubernetes, DNS, Storage| En production |
+| par2 | Paris (PAR)  | Compute, Kubernetes, DNS, Storage | En construction 🚧 |
+| par3 | Paris (PAR)  | N/A | Standby |
+| cha1 | Chartres (CHA) | Compute, Kubernetes, DNS, Storage, GPU | En production |
+| cha2 | Chartres (CHA) | Compute, Kubernetes, DNS, Storage, GPU | En construction 🚧 |
+| cha3 | Chartres (CHA) | N/A | Standby |
+| mar1 | Marseille (MAR) | Compute, Kubernetes, DNS, Storage | En construction 🚧 |
+| mar2 | Marseille (MAR) | N/A | Standby |
+| mar3 | Marseille (MAR) | N/A | Standby |
 
 {{% callout type="info" %}}
 AZ est le diminutif d'**availability zone** (Zone de disponibilité). Sur le Cloud du Coeur, une AZ = un centre de donnés.
