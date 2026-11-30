@@ -18,7 +18,7 @@ Chaque zone de disponibilité correspond à un ensemble isolé de ressources mat
 ### Les zones disponibles
 
 | Nom de l'AZ | Région | Produits | Etat |
-|---|---|---|
+|---|---|---|---|
 | par1 | Paris (PAR) | Compute, Kubernetes, DNS, Storage| En production |
 | par2 | Paris (PAR)  | Compute, Kubernetes, DNS, Storage | En construction 🚧 |
 | par3 | Paris (PAR)  | N/A | Standby |
