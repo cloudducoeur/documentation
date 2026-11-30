@@ -20,12 +20,12 @@ Chaque zone de disponibilité correspond à un ensemble isolé de ressources mat
 | Nom de l'AZ | Région | Etat |
 |---|---|---|
 | par1 | Paris (PAR) | En production |
-| par2 | Paris (PAR)  | En construction |
-| par3 | Paris (PAR)  | En construction |
+| par2 | Paris (PAR)  | En construction 🚧 |
+| par3 | Paris (PAR)  | Standby |
 | cha1 | Chartres (CHA) | En production |
-| cha2 | Chartres (CHA) | En construction |
+| cha2 | Chartres (CHA) | En construction 🚧 |
 | cha3 | Chartres (CHA) | Standby |
-| mar1 | Marseille (MAR) | En construction |
+| mar1 | Marseille (MAR) | En construction 🚧 |
 | mar2 | Marseille (MAR) | Standby |
 | mar3 | Marseille (MAR) | Standby |
 
