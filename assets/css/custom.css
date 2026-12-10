@@ -670,3 +670,54 @@ h1, h2, h3, h4, h5, h6,
     display: none !important;
   }
 }
+
+/* ===== Fêtes de fin d'année ===== */
+.holiday-banner {
+  position: relative;
+  z-index: 10001;
+  background: #A10C58;
+  color: #ffffff;
+  text-align: center;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+#holiday-snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9000;
+}
+
+.holiday-flake {
+  position: absolute;
+  top: -10vh;
+  opacity: 0.8;
+  line-height: 1;
+  text-shadow: 0 0 6px rgba(161, 12, 88, 0.45);
+  font-variant-emoji: text;
+  animation-name: holidayFall, holidaySway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: normal, alternate;
+}
+
+@keyframes holidayFall {
+  from { top: -10vh; }
+  to   { top: 110vh; }
+}
+
+@keyframes holidaySway {
+  from { transform: translateX(-25px); }
+  to   { transform: translateX(25px); }
+}
+
+@media print {
+  .holiday-banner,
+  #holiday-snow {
+    display: none !important;
+  }
+}

@@ -22,6 +22,37 @@
     </script>
     <!-- Fin Pre-loader -->
 
+    <!-- Bandeau fêtes de fin d'année -->
+    <div class="holiday-banner" role="status">
+      🎄 Pendant les fêtes de fin d'année, les tickets créés sur Tickoeur peuvent voir leur temps de traitement allongé. Nous vous souhaitons de bonnes fêtes !
+    </div>
+    <!-- Fin bandeau -->
+
+    <!-- Flocons fêtes de fin d'année -->
+    <div id="holiday-snow" aria-hidden="true"></div>
+    <script>
+      (function() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          return;
+        }
+        var container = document.getElementById('holiday-snow');
+        var colors = ['#ff6eaf', '#ff8fc7', '#f5b3d1', '#e5117e', '#ffc2de'];
+        var count = window.innerWidth < 640 ? 25 : 60;
+        for (var i = 0; i < count; i++) {
+          var flake = document.createElement('span');
+          flake.className = 'holiday-flake';
+          flake.textContent = '❄';
+          flake.style.left = (Math.random() * 100) + 'vw';
+          flake.style.fontSize = (0.6 + Math.random() * 1.1) + 'rem';
+          flake.style.color = colors[Math.floor(Math.random() * colors.length)];
+          flake.style.animationDuration = (9 + Math.random() * 12) + 's, ' + (2.5 + Math.random() * 2) + 's';
+          flake.style.animationDelay = (-Math.random() * 20) + 's, ' + (-Math.random() * 3) + 's';
+          container.appendChild(flake);
+        }
+      })();
+    </script>
+    <!-- Fin flocons -->
+
     {{- partial "navbar.html" . -}}
     {{- block "main" . }}{{ end -}}
     {{- if or (eq .Site.Params.footer.enable nil) (.Site.Params.footer.enable) }}
