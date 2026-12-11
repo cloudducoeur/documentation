@@ -30,25 +30,50 @@
 
     <!-- Flocons fêtes de fin d'année -->
     <div id="holiday-snow" aria-hidden="true"></div>
+    <button type="button" id="holiday-snow-toggle" class="holiday-snow-toggle" aria-pressed="true" title="Désactiver les flocons" aria-label="Désactiver les flocons">❄</button>
     <script>
       (function() {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          return;
-        }
+        var STORAGE_KEY = 'cdc-snow';
         var container = document.getElementById('holiday-snow');
+        var button = document.getElementById('holiday-snow-toggle');
         var colors = ['#ff6eaf', '#ff8fc7', '#f5b3d1', '#e5117e', '#ffc2de'];
-        var count = window.innerWidth < 640 ? 25 : 60;
-        for (var i = 0; i < count; i++) {
-          var flake = document.createElement('span');
-          flake.className = 'holiday-flake';
-          flake.textContent = '❄';
-          flake.style.left = (Math.random() * 100) + 'vw';
-          flake.style.fontSize = (0.6 + Math.random() * 1.1) + 'rem';
-          flake.style.color = colors[Math.floor(Math.random() * colors.length)];
-          flake.style.animationDuration = (9 + Math.random() * 12) + 's, ' + (2.5 + Math.random() * 2) + 's';
-          flake.style.animationDelay = (-Math.random() * 20) + 's, ' + (-Math.random() * 3) + 's';
-          container.appendChild(flake);
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Par défaut : actifs, sauf si l'utilisateur demande à réduire les animations.
+        var stored = null;
+        try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+        var enabled = stored !== null ? stored === 'on' : !reduceMotion;
+
+        function render() {
+          container.innerHTML = '';
+          if (enabled) {
+            var count = window.innerWidth < 640 ? 25 : 60;
+            for (var i = 0; i < count; i++) {
+              var flake = document.createElement('span');
+              flake.className = 'holiday-flake';
+              flake.textContent = '❄';
+              flake.style.left = (Math.random() * 100) + 'vw';
+              flake.style.fontSize = (0.6 + Math.random() * 1.1) + 'rem';
+              flake.style.color = colors[Math.floor(Math.random() * colors.length)];
+              flake.style.animationDuration = (9 + Math.random() * 12) + 's, ' + (2.5 + Math.random() * 2) + 's';
+              flake.style.animationDelay = (-Math.random() * 20) + 's, ' + (-Math.random() * 3) + 's';
+              container.appendChild(flake);
+            }
+          }
+          button.setAttribute('aria-pressed', String(enabled));
+          var label = enabled ? 'Désactiver les flocons' : 'Activer les flocons';
+          button.title = label;
+          button.setAttribute('aria-label', label);
+          button.classList.toggle('holiday-snow-toggle-off', !enabled);
         }
+
+        button.addEventListener('click', function() {
+          enabled = !enabled;
+          try { localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off'); } catch (e) {}
+          render();
+        });
+
+        render();
       })();
     </script>
     <!-- Fin flocons -->

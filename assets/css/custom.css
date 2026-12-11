@@ -721,3 +721,52 @@ h1, h2, h3, h4, h5, h6,
     display: none !important;
   }
 }
+
+/* Bouton on/off des flocons (bas à gauche, pour ne pas gêner le chatbot à droite) */
+.holiday-snow-toggle {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 9999;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: #A10C58;
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(161, 12, 88, 0.35);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.holiday-snow-toggle:hover {
+  transform: scale(1.1);
+}
+
+.holiday-snow-toggle:focus-visible {
+  outline: 3px solid #f5b3d1;
+  outline-offset: 2px;
+}
+
+.holiday-snow-toggle-off {
+  opacity: 0.5;
+  background: #6b6b6b;
+}
+
+@media (max-width: 480px) {
+  .holiday-snow-toggle {
+    bottom: 16px;
+    left: 16px;
+  }
+}
+
+@media print {
+  .holiday-snow-toggle {
+    display: none !important;
+  }
+}
