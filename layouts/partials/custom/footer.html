@@ -1,0 +1,60 @@
+<div class="cdc-footer">
+  <div class="cdc-footer__grid">
+    <div class="cdc-footer__brand">
+      <a class="cdc-footer__logo" href="{{ "/" | relURL }}" aria-label="Accueil Cloud du Coeur">
+        <img src="{{ "img/logo.png" | relURL }}" alt="" width="175" height="54">
+        <span>Cloud du Coeur</span>
+      </a>
+      <p>Documentation collaborative pour les infrastructures Cloud du Coeur.</p>
+      <div class="cdc-footer__socials" aria-label="Liens sociaux">
+        <a href="https://github.com/cloudducoeur" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.24c0 4.52 2.87 8.35 6.84 9.71.5.1.68-.22.68-.49 0-.24-.01-1.05-.01-1.91-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.64-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.35 9.35 0 0 1 12 7.95c.85 0 1.69.12 2.49.35 1.9-1.33 2.74-1.05 2.74-1.05.55 1.41.2 2.46.1 2.72.64.71 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.24C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+        <a href="https://cloudducoeur.org" target="_blank" rel="noopener noreferrer" aria-label="Site Cloud du Coeur">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.2 2.5 3.3 5.5 3.3 9S14.2 18.5 12 21c-2.2-2.5-3.3-5.5-3.3-9S9.8 5.5 12 3Z"/></svg>
+        </a>
+        <a href="mailto:cloudducoeur@restosducoeur.org" aria-label="Nous contacter">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <nav class="cdc-footer__column" aria-label="Documentation">
+      <h2>Documentation</h2>
+      <a href="{{ "/doc/" | relURL }}">Accueil</a>
+      <a href="{{ "/doc/guide/" | relURL }}">Guides</a>
+      <a href="{{ "/doc/commun/aide/" | relURL }}">Aide</a>
+      <a href="{{ "/doc/contribuer/" | relURL }}">Contribuer</a>
+      <a href="https://github.com/cloudducoeur/documentation" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+
+    <nav class="cdc-footer__column" aria-label="Projet">
+      <h2>Projet</h2>
+      <a href="https://cloudducoeur.org" target="_blank" rel="noopener noreferrer">Cloud du Coeur</a>
+      <a href="https://console.aucoeurdu.cloud" target="_blank" rel="noopener noreferrer">Console</a>
+      <a href="https://observabilite.aucoeurdu.cloud" target="_blank" rel="noopener noreferrer">Observabilite</a>
+      <a href="https://status.infra.rdcnet.org/status/cdc" target="_blank" rel="noopener noreferrer">Statut des services</a>
+    </nav>
+
+    <div class="cdc-footer__newsletter">
+      <h2>Newsletter</h2>
+      <p>Recevez les actualites du projet par e-mail.</p>
+      <form class="cdc-footer__form" action="mailto:cloudducoeur@restosducoeur.org" method="post" enctype="text/plain">
+        <label class="hx:sr-only" for="cdc-footer-email">Adresse e-mail</label>
+        <input id="cdc-footer-email" name="Adresse e-mail" type="email" placeholder="Adresse e-mail" autocomplete="email" required>
+        <button type="submit" aria-label="S'inscrire a la newsletter">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="cdc-footer__landscape" aria-hidden="true">
+    <div class="cdc-footer__mountains cdc-footer__mountains--back"></div>
+    <div class="cdc-footer__mountains cdc-footer__mountains--front"></div>
+  </div>
+
+  <div class="cdc-footer__copyright">
+    <span>&copy; {{ now.Year }} Les Restaurants du Coeur - Les relais du Coeur</span>
+  </div>
+</div>

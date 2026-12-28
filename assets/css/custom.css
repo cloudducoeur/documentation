@@ -1,5 +1,320 @@
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
 
+/* ===== Footer Cloud du Coeur ===== */
+.hextra-footer {
+  position: relative;
+  overflow: hidden;
+  background: #edf7ff !important;
+  color: #2457a6;
+  border-top: 1px solid rgba(36, 87, 166, 0.08);
+}
+
+.dark .hextra-footer {
+  background: #111827 !important;
+  color: #b9d8ff;
+  border-top-color: rgba(185, 216, 255, 0.08);
+}
+
+.hextra-footer .hextra-custom-footer {
+  max-width: 1280px;
+  padding: 0;
+}
+
+.cdc-footer {
+  position: relative;
+  min-height: 470px;
+  padding-top: 48px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+.cdc-footer__grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr 1.35fr;
+  gap: clamp(28px, 5vw, 72px);
+  min-height: 290px;
+  padding: 0 48px 30px;
+}
+
+.cdc-footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #174fa3 !important;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  text-decoration: none;
+}
+
+.cdc-footer__logo img {
+  display: none;
+  width: 44px;
+  height: auto;
+}
+
+.dark .cdc-footer__logo {
+  color: #e8f3ff !important;
+}
+
+.cdc-footer__brand > p,
+.cdc-footer__newsletter > p {
+  max-width: 300px;
+  margin: 22px 0 18px;
+  color: #3f73b9;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.dark .cdc-footer__brand > p,
+.dark .cdc-footer__newsletter > p {
+  color: #a9c9ef;
+}
+
+.cdc-footer__socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.cdc-footer__socials a {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(36, 87, 166, 0.13);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #174fa3;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.dark .cdc-footer__socials a {
+  background: rgba(255, 255, 255, 0.06);
+  color: #b9d8ff;
+  border-color: rgba(185, 216, 255, 0.14);
+}
+
+.cdc-footer__socials a:hover {
+  transform: translateY(-2px);
+  background: #fff;
+}
+
+.cdc-footer__socials svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cdc-footer__socials a:first-child svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.cdc-footer__column,
+.cdc-footer__newsletter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cdc-footer__column h2,
+.cdc-footer__newsletter h2 {
+  margin: 0 0 16px;
+  color: #174fa3;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.dark .cdc-footer__column h2,
+.dark .cdc-footer__newsletter h2 {
+  color: #e8f3ff;
+}
+
+.cdc-footer__column a {
+  margin: 6px 0;
+  color: #4c84c4;
+  font-size: 16px;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.cdc-footer__column a:hover {
+  color: #174fa3;
+  transform: translateX(3px);
+}
+
+.dark .cdc-footer__column a {
+  color: #a9c9ef;
+}
+
+.cdc-footer__form {
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  height: 50px;
+  padding: 5px;
+  border: 1px solid rgba(36, 87, 166, 0.14);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 28px rgba(36, 87, 166, 0.06);
+}
+
+.dark .cdc-footer__form {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(185, 216, 255, 0.12);
+}
+
+.cdc-footer__form input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  padding: 0 12px;
+  background: transparent;
+  color: #174fa3;
+  font: inherit;
+  font-size: 15px;
+}
+
+.cdc-footer__form input::placeholder {
+  color: #5d8bc4;
+}
+
+.dark .cdc-footer__form input {
+  color: #e8f3ff;
+}
+
+.cdc-footer__form button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: #174fa3;
+  color: #fff;
+  cursor: pointer;
+}
+
+.cdc-footer__form button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cdc-footer__landscape {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 45px;
+  height: 210px;
+  overflow: hidden;
+  opacity: 0.55;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 35%);
+}
+
+.cdc-footer__mountains {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  height: 100%;
+  clip-path: polygon(0 78%, 8% 52%, 15% 68%, 24% 34%, 33% 68%, 43% 45%, 52% 70%, 62% 38%, 72% 68%, 82% 48%, 91% 70%, 100% 42%, 100% 100%, 0 100%);
+}
+
+.cdc-footer__mountains--back {
+  bottom: 20px;
+  background: #c7e2f8;
+}
+
+.cdc-footer__mountains--front {
+  bottom: -20px;
+  background: #a8cdf3;
+  clip-path: polygon(0 72%, 7% 54%, 14% 70%, 23% 42%, 31% 69%, 41% 49%, 51% 72%, 62% 44%, 72% 70%, 84% 50%, 92% 68%, 100% 54%, 100% 100%, 0 100%);
+  opacity: 0.75;
+}
+
+.dark .cdc-footer__landscape {
+  opacity: 0.12;
+}
+
+.cdc-footer__copyright {
+  position: absolute;
+  z-index: 4;
+  left: 48px;
+  right: 48px;
+  bottom: 0;
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid rgba(36, 87, 166, 0.09);
+  color: #3f73b9;
+  font-size: 14px;
+}
+
+.dark .cdc-footer__copyright {
+  color: #a9c9ef;
+  border-top-color: rgba(185, 216, 255, 0.09);
+}
+
+@media (max-width: 960px) {
+  .cdc-footer__grid {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+
+  .cdc-footer__newsletter {
+    grid-column: 1 / -1;
+  }
+
+  .cdc-footer__newsletter > p {
+    margin: 8px 0 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cdc-footer {
+    min-height: 600px;
+  }
+
+  .cdc-footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 20px;
+    padding: 0 24px 30px;
+  }
+
+  .cdc-footer__brand,
+  .cdc-footer__newsletter {
+    grid-column: 1 / -1;
+  }
+
+  .cdc-footer__brand > p {
+    margin: 14px 0;
+  }
+
+  .cdc-footer__logo img {
+    display: block;
+  }
+
+  .cdc-footer__landscape {
+    bottom: 45px;
+  }
+
+  .cdc-footer__copyright {
+    left: 24px;
+    right: 24px;
+  }
+}
+
 :root {
   --primary-hue: 330deg;        /* teinte rose */
   --primary-saturation: 90%;

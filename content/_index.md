@@ -3,7 +3,6 @@ type: docs
 title: Cloud du Coeur - Documentation publique
 layout: hextra-home
 disableSidebar: true
-type: default
 width: wide
 ---
 

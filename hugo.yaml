@@ -16,7 +16,7 @@ params:
       path: img/logo.png
       width: 175
   footer:
-      displayCopyright: true
+      displayCopyright: false
       displayPoweredBy: false
       width: normal
   displayUpdatedDate: true
