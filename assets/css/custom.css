@@ -40,22 +40,14 @@
 .cdc-footer__logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: #263238 !important;
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 25px;
-  font-weight: 700;
   text-decoration: none;
 }
 
 .cdc-footer__logo img {
-  display: none;
-  width: 44px;
+  display: block;
+  width: 175px;
+  max-width: 100%;
   height: auto;
-}
-
-.dark .cdc-footer__logo {
-  color: #ffffff !important;
 }
 
 .cdc-footer__brand > p,
@@ -282,25 +274,12 @@
   right: 48px;
   bottom: 0;
   min-height: 45px;
-  display: grid;
-  grid-template-columns: 120px 1fr 120px;
+  display: flex;
   align-items: center;
   justify-content: center;
   border-top: 1px solid rgba(38, 50, 56, 0.09);
   color: #555d60;
   font-size: 14px;
-}
-
-.cdc-footer__copyright img {
-  grid-column: 1;
-  width: 120px;
-  height: auto;
-  justify-self: start;
-}
-
-.cdc-footer__copyright span {
-  grid-column: 2;
-  justify-self: center;
 }
 
 .dark .cdc-footer__copyright {
@@ -340,10 +319,6 @@
 
   .cdc-footer__brand > p {
     margin: 14px 0;
-  }
-
-  .cdc-footer__logo img {
-    display: none;
   }
 
   .cdc-footer__hearts {
