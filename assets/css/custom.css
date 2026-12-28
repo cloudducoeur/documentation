@@ -50,6 +50,10 @@
   height: auto;
 }
 
+.dark .cdc-footer__logo img {
+  filter: brightness(0) invert(1);
+}
+
 .cdc-footer__brand > p,
 .cdc-footer__newsletter > p {
   max-width: 300px;
