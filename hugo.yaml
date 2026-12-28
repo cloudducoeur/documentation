@@ -13,7 +13,8 @@ params:
     displayTitle: false
     displayLogo: true
     logo:
-      path: img/logo.png
+      path: img/logo-transparent.png
+      dark: img/logo.png
       width: 175
   footer:
       displayCopyright: false
