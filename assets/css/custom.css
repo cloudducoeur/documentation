@@ -4,15 +4,15 @@
 .hextra-footer {
   position: relative;
   overflow: hidden;
-  background: #edf7ff !important;
-  color: #2457a6;
-  border-top: 1px solid rgba(36, 87, 166, 0.08);
+  background: #f8fafc !important;
+  color: #263238;
+  border-top: 1px solid rgba(38, 50, 56, 0.08);
 }
 
 .dark .hextra-footer {
-  background: #111827 !important;
-  color: #b9d8ff;
-  border-top-color: rgba(185, 216, 255, 0.08);
+  background: #111111 !important;
+  color: #e5e7eb;
+  border-top-color: rgba(255, 255, 255, 0.08);
 }
 
 .hextra-footer .hextra-custom-footer {
@@ -41,9 +41,10 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #174fa3 !important;
-  font-family: Georgia, serif;
+  color: #263238 !important;
+  font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 25px;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -54,21 +55,21 @@
 }
 
 .dark .cdc-footer__logo {
-  color: #e8f3ff !important;
+  color: #ffffff !important;
 }
 
 .cdc-footer__brand > p,
 .cdc-footer__newsletter > p {
   max-width: 300px;
   margin: 22px 0 18px;
-  color: #3f73b9;
+  color: #555d60;
   font-size: 16px;
   line-height: 1.7;
 }
 
 .dark .cdc-footer__brand > p,
 .dark .cdc-footer__newsletter > p {
-  color: #a9c9ef;
+  color: #b5bdc2;
 }
 
 .cdc-footer__socials {
@@ -82,22 +83,28 @@
   height: 40px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(36, 87, 166, 0.13);
+  border: 1px solid rgba(38, 50, 56, 0.12);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.72);
-  color: #174fa3;
+  color: #263238;
   transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .dark .cdc-footer__socials a {
   background: rgba(255, 255, 255, 0.06);
-  color: #b9d8ff;
-  border-color: rgba(185, 216, 255, 0.14);
+  color: #e5e7eb;
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .cdc-footer__socials a:hover {
   transform: translateY(-2px);
   background: #fff;
+  color: #e5117e;
+}
+
+.dark .cdc-footer__socials a:hover {
+  background: rgba(229, 17, 126, 0.12);
+  color: #ff6eaf;
 }
 
 .cdc-footer__socials svg {
@@ -125,31 +132,35 @@
 .cdc-footer__column h2,
 .cdc-footer__newsletter h2 {
   margin: 0 0 16px;
-  color: #174fa3;
+  color: #263238;
   font-size: 18px;
   font-weight: 600;
 }
 
 .dark .cdc-footer__column h2,
 .dark .cdc-footer__newsletter h2 {
-  color: #e8f3ff;
+  color: #ffffff;
 }
 
 .cdc-footer__column a {
   margin: 6px 0;
-  color: #4c84c4;
+  color: #555d60;
   font-size: 16px;
   text-decoration: none;
   transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .cdc-footer__column a:hover {
-  color: #174fa3;
+  color: #e5117e;
   transform: translateX(3px);
 }
 
 .dark .cdc-footer__column a {
-  color: #a9c9ef;
+  color: #b5bdc2;
+}
+
+.dark .cdc-footer__column a:hover {
+  color: #ff6eaf;
 }
 
 .cdc-footer__form {
@@ -158,15 +169,15 @@
   display: flex;
   height: 50px;
   padding: 5px;
-  border: 1px solid rgba(36, 87, 166, 0.14);
+  border: 1px solid rgba(38, 50, 56, 0.12);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 8px 28px rgba(36, 87, 166, 0.06);
+  box-shadow: 0 8px 28px rgba(38, 50, 56, 0.06);
 }
 
 .dark .cdc-footer__form {
   background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(185, 216, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 .cdc-footer__form input {
@@ -176,17 +187,17 @@
   outline: 0;
   padding: 0 12px;
   background: transparent;
-  color: #174fa3;
+  color: #263238;
   font: inherit;
   font-size: 15px;
 }
 
 .cdc-footer__form input::placeholder {
-  color: #5d8bc4;
+  color: #7a8387;
 }
 
 .dark .cdc-footer__form input {
-  color: #e8f3ff;
+  color: #ffffff;
 }
 
 .cdc-footer__form button {
@@ -196,7 +207,7 @@
   place-items: center;
   border: 0;
   border-radius: 7px;
-  background: #174fa3;
+  background: #e5117e;
   color: #fff;
   cursor: pointer;
 }
@@ -219,7 +230,7 @@
   bottom: 45px;
   height: 210px;
   overflow: hidden;
-  opacity: 0.55;
+  opacity: 0.38;
   mask-image: linear-gradient(to bottom, transparent 0, #000 35%);
 }
 
@@ -233,18 +244,18 @@
 
 .cdc-footer__mountains--back {
   bottom: 20px;
-  background: #c7e2f8;
+  background: #d8eef9;
 }
 
 .cdc-footer__mountains--front {
   bottom: -20px;
-  background: #a8cdf3;
+  background: #79C3ED;
   clip-path: polygon(0 72%, 7% 54%, 14% 70%, 23% 42%, 31% 69%, 41% 49%, 51% 72%, 62% 44%, 72% 70%, 84% 50%, 92% 68%, 100% 54%, 100% 100%, 0 100%);
   opacity: 0.75;
 }
 
 .dark .cdc-footer__landscape {
-  opacity: 0.12;
+  opacity: 0.08;
 }
 
 .cdc-footer__copyright {
@@ -257,14 +268,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-top: 1px solid rgba(36, 87, 166, 0.09);
-  color: #3f73b9;
+  border-top: 1px solid rgba(38, 50, 56, 0.09);
+  color: #555d60;
   font-size: 14px;
 }
 
 .dark .cdc-footer__copyright {
-  color: #a9c9ef;
-  border-top-color: rgba(185, 216, 255, 0.09);
+  color: #b5bdc2;
+  border-top-color: rgba(255, 255, 255, 0.09);
 }
 
 @media (max-width: 960px) {
