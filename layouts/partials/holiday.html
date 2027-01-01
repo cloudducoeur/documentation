@@ -1,0 +1,86 @@
+{{- /* Mode fêtes : configuré par params.holiday dans hugo.yaml.
+       "on"/"off" sont des chaînes en YAML 1.2, d'où la comparaison textuelle. */ -}}
+{{- $truthy := slice "true" "on" -}}
+{{- with site.Params.holiday -}}
+{{- if in $truthy (printf "%v" .enable | lower) -}}
+{{- $themes := dict
+  "noel" (dict
+    "name" "les flocons"
+    "icon" "❄"
+    "symbol" "❄"
+    "itemClass" "holiday-flake"
+    "colors" (slice "#ff6eaf" "#ff8fc7" "#f5b3d1" "#e5117e" "#ffc2de")
+    "message" "🎄 Toute l'équipe du Cloud du Coeur vous souhaite de bonnes fêtes !")
+  "nouvel-an" (dict
+    "name" "les confettis"
+    "icon" "✦"
+    "symbol" ""
+    "itemClass" "holiday-confetti"
+    "colors" (slice "#e5117e" "#ff6eaf" "#f5b3d1" "#7ac3ed" "#f7b500")
+    "message" "🎉 Toute l'équipe du Cloud du Coeur vous souhaite une bonne année !")
+-}}
+{{- $mode := .mode | default "noel" -}}
+{{- $theme := index $themes $mode -}}
+{{- if not $theme -}}
+  {{- errorf "params.holiday.mode : valeur %q inconnue (attendu : \"noel\" ou \"nouvel-an\")" $mode -}}
+{{- else -}}
+{{- with .banner }}{{ if in $truthy (printf "%v" .enable | lower) }}
+    <!-- Bandeau fêtes -->
+    <div class="holiday-banner" role="status">
+      {{ .message | default $theme.message | markdownify }}
+    </div>
+{{- end }}{{ end }}
+
+    <!-- Animation fêtes ({{ $mode }}) -->
+    <div id="holiday-snow" aria-hidden="true"></div>
+    <button type="button" id="holiday-snow-toggle" class="holiday-snow-toggle" aria-pressed="true" title="Désactiver {{ $theme.name }}" aria-label="Désactiver {{ $theme.name }}">{{ $theme.icon }}</button>
+    <script>
+      (function() {
+        var STORAGE_KEY = 'cdc-snow';
+        var theme = {{ $theme }};
+        var container = document.getElementById('holiday-snow');
+        var button = document.getElementById('holiday-snow-toggle');
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Par défaut : actifs, sauf si l'utilisateur demande à réduire les animations.
+        var stored = null;
+        try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+        var enabled = stored !== null ? stored === 'on' : !reduceMotion;
+
+        function render() {
+          container.innerHTML = '';
+          if (enabled) {
+            var count = window.innerWidth < 640 ? 25 : 60;
+            for (var i = 0; i < count; i++) {
+              var item = document.createElement('span');
+              item.className = theme.itemClass;
+              item.textContent = theme.symbol;
+              item.style.left = (Math.random() * 100) + 'vw';
+              item.style.fontSize = (0.6 + Math.random() * 1.1) + 'rem';
+              item.style.color = theme.colors[Math.floor(Math.random() * theme.colors.length)];
+              // Chute, balancement, rotation (la rotation ne sert qu'aux confettis)
+              item.style.animationDuration = (9 + Math.random() * 12) + 's, ' + (2.5 + Math.random() * 2) + 's, ' + (2 + Math.random() * 3) + 's';
+              item.style.animationDelay = (-Math.random() * 20) + 's, ' + (-Math.random() * 3) + 's, ' + (-Math.random() * 3) + 's';
+              container.appendChild(item);
+            }
+          }
+          button.setAttribute('aria-pressed', String(enabled));
+          var label = (enabled ? 'Désactiver ' : 'Activer ') + theme.name;
+          button.title = label;
+          button.setAttribute('aria-label', label);
+          button.classList.toggle('holiday-snow-toggle-off', !enabled);
+        }
+
+        button.addEventListener('click', function() {
+          enabled = !enabled;
+          try { localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off'); } catch (e) {}
+          render();
+        });
+
+        render();
+      })();
+    </script>
+    <!-- Fin fêtes -->
+{{- end -}}
+{{- end -}}
+{{- end -}}

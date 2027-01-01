@@ -1019,6 +1019,11 @@ h1, h2, h3, h4, h5, h6,
   font-family: 'Bricolage Grotesque', sans-serif;
 }
 
+.holiday-banner a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 #holiday-snow {
   position: fixed;
   inset: 0;
@@ -1038,6 +1043,25 @@ h1, h2, h3, h4, h5, h6,
   animation-timing-function: linear, ease-in-out;
   animation-iteration-count: infinite, infinite;
   animation-direction: normal, alternate;
+}
+
+.holiday-confetti {
+  position: absolute;
+  top: -10vh;
+  width: 0.5em;
+  height: 0.85em;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.85;
+  animation-name: holidayFall, holidaySway, holidaySpin;
+  animation-timing-function: linear, ease-in-out, linear;
+  animation-iteration-count: infinite;
+  animation-direction: normal, alternate, normal;
+}
+
+@keyframes holidaySpin {
+  from { rotate: 1 1 0.5 0deg; }
+  to   { rotate: 1 1 0.5 360deg; }
 }
 
 @keyframes holidayFall {

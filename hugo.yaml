@@ -20,6 +20,18 @@ params:
       displayCopyright: false
       displayPoweredBy: false
       width: normal
+  # Mode fêtes : animation + bouton on/off visiteur + bannière
+  holiday:
+    # true = actif, false = tout est désactivé (bannière comprise)
+    enable: true
+    # "noel" (flocons) ou "nouvel-an" (confettis)
+    mode: nouvel-an
+    banner:
+      # true / false : afficher la bannière
+      enable: true
+      # Markdown accepté. Vide = message par défaut du mode choisi
+      message: "🎉 Bonne année 2027 ! Pendant les fêtes de fin d'année, les tickets créés sur Tickoeur peuvent voir leur temps de traitement allongé."
+
   displayUpdatedDate: true
   dateFormat: "January 2, 2006"
   page:
